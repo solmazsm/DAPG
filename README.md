@@ -516,66 +516,37 @@ Fixed-k comparison at **k = 50**.
 
 ---
 
-## DAPG is lightweight, efficient, and dynamically maintainable, outperforming hierarchical and refinement-based methods in both memory and build time.
-### 1. Lightweight (memory-efficient)
-> Figure 8 (Index Size):
-> DAPG is much smaller on MNIST and SIFT100M, meaning the pruning is effective.
-> Figure 8 (Indexing Time):
-> DAPG builds faster than HNSW, NSG, and HCNNG, and is faster than LSH-APG on large datasets (DEEP1M, SIFT100M).
-> This confirms that two-stage pruning does not increase construction overhead.
- ### 2. Efficient (fast query + fast build)
-> Fast query: 
-> **Figure 11 (SIFT100M)** demonstrates that DAPG achieves the lowest query latency (≈1.0–1.4 ms) and the highest recall across all k, outperforming all state-of-the-art ANN baselines.
-
-
-> Fast build: Figure 8 shows that DAPG achieves faster index construction than hierarchical and refinement-based ANN methods, and consistently outperforms LSH-APG on large datasets (DEEP1M and SIFT100M).
-
-
-> Query Time (DEEP1M):
-> **Figure 10** and **Table 5 (Comparison of DAPG and fastG on DEEP1M)**,  
-> **DAPG reduces query latency from ~3.4 ms (LSH-APG / fastG) to as low as ~1.3–1.5 ms, providing more than a 2× speedup while also achieving higher recall.**
-
-### 3. Dynamically maintainable
-
-> **Key Distinction: DAPG vs. LSH-APG**
->
-> LSH-APG applies a fixed global degree cap **T′** in its construction procedure (Alg. 2), imposing a uniform degree bound that does not adapt to local geometric or statistical variation in the dataset.  
->  
-> In contrast, **DAPG** derives a *node-wise*, data-adaptive threshold  
-> τᵢ = Percentile_p { δ(vᵢ, vⱼ) ∣ vⱼ ∈ N(vᵢ) } 
-> via the **LocalPrune** and **GlobalPrune** operators (Algs. 3–4), and uses this mechanism consistently throughout **DAPG-Index-Construction** (Algs. 1–2), **DAPG-Query** (Alg. 5), and **DAPG-Update** (Alg. 6).  
->  
-> Because τᵢ is data-adaptive, DAPG preserves structurally essential neighbors in **high-LID** neighborhoods while performing strong sparsification on **low-LID** neighborhoods, providing higher recall, faster query times, and smaller index sizes than existing APG-based methods, particularly at large scale.
-
-
-
 ## Query Efficiency and Recall
 
-As shown in **Figure 1**, DAPG consistently achieves lower query latency than LSH-APG across all evaluated datasets, while maintaining comparable or higher recall.
+DAPG improves the recall-latency trade-off over LSH-APG across neighborhood budgets and datasets. On **Deep1M**, DAPG achieves comparable or higher recall with lower query time than LSH-APG. On **Audio**, DAPG also reduces latency while preserving high recall.
 
-On **Deep1M** with `k = 100`, DAPG achieves a recall of **0.961** with a query time of **2.7 ms**, outperforming LSH-APG, which requires **3.43 ms** to reach similar recall.  
-On the **Audio** dataset with `k = 50`, DAPG reaches a recall of **0.9951** in **0.48 ms**, compared to **0.528 ms** for the baseline.
+![Query time and recall vs. ef](docs/result/figures/query_time_and_recall_vs_ef.png)
 
-Marker shapes correspond to different values of `k`, and **red dashed lines indicate baseline (LSH-APG) query times**. Overall, these results demonstrate that DAPG serves as an effective and lightweight refinement strategy, improving graph sparsity and query efficiency.
+[View PDF](docs/result/figures/query_time_and_recall_vs_ef.pdf)
 
-**Figure 1:** [View PDF](https://github.com/solmazsm/Distance-Aware-Pruned-Graph/blob/master/docs/result/figures/query_time_and_recall_vs_ef.pdf)
+---
 
-##  DAPG vs. LSH-APG (Recall–Latency)
+## DAPG vs. LSH-APG Recall-Latency
 
-As shown in **Figure 2 `dap_vs_lshapg`**, DAPG consistently outperforms the LSH-APG baseline across all neighborhood budgets (NB).  
-For example, **DAPG_k=10** and **DAPG_k=20** achieve high recall (≈0.971) with substantially lower query times (**1.378 ms** and **1.508 ms**) than **LSH-APG**, which attains lower recall (<0.96) and higher latency (>1.6 ms).  
-Even at larger budgets (**k = 50, 100**), DAPG maintains recall above **0.966** with competitive or improved latency. Overall, the best trade-off occurs at **k = 10**, where DAPG reaches **0.971 recall** at **1.378 ms** query time.
+DAPG consistently improves the recall-latency trade-off over LSH-APG across neighborhood budgets. The best trade-off occurs at **k = 10**, where DAPG reaches approximately **0.971 recall** with **1.378 ms** query time.
 
-**Figure 2:** [View PDF](https://github.com/solmazsm/Distance-Aware-Pruned-Graph/blob/master/docs/result/figures/dap_vs_lshapg_comparison.pdf)
+![DAPG vs. LSH-APG recall-latency comparison](docs/result/figures/dap_vs_lshapg_comparison.png)
 
-## DAPG vs. baselines deep1m and audio
-Figure 3 further highlights DAPG’s strong performance over the baselines on **`Deep1M and Audio`**, achieving the highest recall@10 while also attaining the lowest query time. These results indicate that DAPG preserves high-quality neighbors while constructing sparse, navigable proximity graphs, and that its advantages are especially pronounced on heterogeneous datasets such as **`Audio`**.
+[View PDF](docs/result/figures/dap_vs_lshapg_comparison.pdf)
 
-**Figure 3:** [View PDF](https://github.com/solmazsm/Distance-Aware-Pruned-Graph/blob/master/docs/result/figures/dap_vs_baselines_deep1m_audio.pdf)
+---
 
+## DAPG vs. Baselines on Deep1M and Audio
 
+DAPG achieves the highest Recall@10 and the lowest query time on **Deep1M** and **Audio**, showing that distance-aware pruning preserves high-quality neighbors while producing sparse, navigable proximity graphs.
 
-### Recall and Query-Time Analysis
+![DAPG vs. baselines on Deep1M and Audio](docs/result/figures/dap_vs_baselines_deep1m_audio.png)
+
+[View PDF](docs/result/figures/dap_vs_baselines_deep1m_audio.pdf)
+
+---
+
+## Recall and Query-Time Analysis
 
 <table>
   <tr>
@@ -594,10 +565,117 @@ Figure 3 further highlights DAPG’s strong performance over the baselines on **
   </tr>
 </table>
 
-<p align="center">
-  <b>Figure:</b> Recall and query-time comparison between DAPG and reproduced LSH-APG across different `ef` and `k` settings.
- As shown in Figure~\ref{fig:query_time_and_recall_vs_ef}, DAPG consistently achieves lower query latency than LSH-APG across all datasets, while maintaining comparable or higher recall. On \textsc{Deep1M} at $k{=}100$, DAPG attains a recall of 0.961 with a query time of 2.7\,ms, outperforming LSH-APG’s 3.43\,ms. Similarly, on \textsc{Audio} at $k{=}50$, DAPG reaches a recall of 0.9951 in 0.48\,ms versus 0.528\,ms for the baseline. Marker shapes denote different $k$ values, and red dashed lines indicate baseline query times. These results validate DAPG as an effective, lightweight refinement strategy that improves both graph sparsity and query efficiency.  
-</p>
+
+# ADAPT: Adaptive Dynamic ANN with Pruning and Traversal
+
+This repo contains **ADAPT**, a graph-based Approximate Nearest Neighbor Search (ANNS) framework designed for **static** and **dynamic (FIFO sliding-window)** workloads. ADAPT builds on the LSH-APG codebase and adds:
+
+- **Distance-aware pruning** during graph construction (ADAPT / DAPG).
+- **Traversal variants** on the same pruned topology (PSEUDO, AWARE, collision expansion).
+- **Dynamic maintenance instrumentation** (insert/delete timing) and **paper-style CSV outputs**.
+- **Search-path length (visited nodes/query)** logging at matched recall targets.
+
+## Repo layout (what to look at)
+
+- **Reproducible snapshot**: `SIGMOD_v3/` (recommended for paper figures).
+- **C++ executable (WSL/Linux)**: `SIGMOD_v3/SIGMOD/Solmaz/LSH-APG/cppCode/LSH-APG/`  
+  - entry point: `src/main.cpp`  
+  - binary: `./lgo`  
+  - outputs: `indexes/`
+- **Datasets for ADAPT**: `SIGMOD_v3/SIGMOD/Solmaz/LSH-APG/dataset/`  
+  - base vectors: `<dataset>.data_new`  
+  - ground-truth/bench: `ANN/<dataset>.bench_graph`
+- **Plotting / utilities**: `Solmaz/LSH-APG/tools/` (Python)
+- **NSG/GATE FIFO harness (rebuild-per-window)**: `third_party/gate-addon-dynamic/`
+
+## Build (WSL/Linux)
+
+From WSL/Linux (recommended; Windows PowerShell can invoke WSL via `wsl.exe`):
+
+```bash
+cd SIGMOD_v3/SIGMOD/Solmaz/LSH-APG/cppCode/LSH-APG
+make -j
+```
+
+The executable is `./lgo`.
+
+## Run ADAPT (paper-style CSV outputs)
+
+ADAPT supports 3 special modes via `argv[10]`:
+
+- `solmaz_table`: writes a **target-recall table** (paper table)
+- `solmaz_curve`: writes a **QPS–Recall curve** (ef sweep)
+- `solmaz_ncurve`: writes an **LSH budget sweep** curve
+
+### Static table (UpdateCount = 0)
+
+Example (Text-to-Image 1M, static):
+
+```bash
+./lgo texttoimage1m 0 2 18 24 80 0.95 0.9 0 solmaz_table 0 W=600
+```
+
+### FIFO/dynamic table (UpdateCount > 0)
+
+Example (SIFT, record insert/delete averages over 200 update steps):
+
+```bash
+./lgo sift 0 2 18 24 80 0.95 0.9 0 solmaz_table 200 W=600 FIFO_BLOCK=2000
+```
+
+### Outputs
+
+Under `indexes/` you will get (examples):
+
+- `solmaz_table_<dataset>_W<...>.csv`
+- `solmaz_curve_<dataset>_W<...>.csv`
+- `*_W<...>.index_divGraph` and `*_W<...>_BASE.index_divGraph`
+
+## Metrics (what the CSV columns mean)
+
+### `solmaz_table_*.csv`
+
+- **`SearchRt0p95_ms`**: mean query latency (ms/query) at Recall@k = 0.95
+- **`PathRt0p95`**: **search path length** at that matched-recall point (avg visited nodes/query)
+- **`InsertAvg_ms`, `DeleteAvg_ms`**: average insert/delete cost (ms/op) for FIFO runs (UpdateCount > 0)
+- **`IndexingTime_s`**: index build time (seconds)
+- **`MaxRecall`, `MaxRecallEf`**: best recall reached in the evaluated ef range and the ef that achieved it
+
+### `solmaz_curve_*.csv`
+
+Each row is one `(ef, recall, qps)` sample for a method (and optionally an UpdateCount).
+
+## Plotting
+
+### FIFO paper figures (Audio/MNIST/SIFT)
+
+Use the provided script:
+
+- `Solmaz/LSH-APG/tools/plot_fifo_paper_figs.py`
+
+### Custom Jupyter tables/plots
+
+Typical workflow:
+
+1. Load `solmaz_table_*.csv`
+2. Compute `QPS@R = 1000 / SearchRtR_ms`
+3. Use `PathRtR` to analyze traversal effort
+
+## Baselines (NSG/GATE FIFO rebuild)
+
+The folder `third_party/gate-addon-dynamic/` provides a FIFO harness that evaluates **NSG/GATE by rebuilding per window** (since upstream code is not incremental). It emits:
+
+- per-step curves: `step_*/nsg_curve_k100.csv`, `step_*/gate_curve_k100.csv`
+- summary rebuild times: `fifo_summary_K100.csv`
+
+## Notes
+
+- **Windows + WSL**: dataset paths inside `main.cpp` are set up for a Windows-mounted repo.
+- **`SIGMOD_v3`** is intended to be the “frozen” snapshot for reproducibility.
+
+## Acknowledgments / lineage
+
+This project is built on top of the **LSH-APG (PVLDB 2023)** codebase and includes third-party baselines under `third_party/`.
 
 
 
