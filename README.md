@@ -419,20 +419,11 @@ Dynamic experiments additionally report:
 │           ├── Query.cpp
 │           ├── main.cpp
 │           └── indexes/
-│               └── ...
-│
 ├── dataset/
-│
 ├── docs/
 │   └── result/
-│       ├── msmarco1m_dynamic_dapg_wolverine_rounds.csv
-│       └── ...
-│
 ├── third_party/
 │   └── Wolverine/
-│       └── stream_test.cpp
-│
 ├── tools/
 ├── LICENSE
 └── README.md
-```
