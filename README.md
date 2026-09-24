@@ -322,11 +322,7 @@ The anonymous repository contains:
 - graph statistics
 - selected baseline evaluation code
 
-Anonymous repository:
 
-```text
-https://anonymous.4open.science/r/DAPG
-```
 
 ---
 
@@ -434,3 +430,11 @@ Dynamic experiments additionally report:
 ├── tools/
 ├── LICENSE
 └── README.md
+
+```
+
+## Anonymous repository:
+
+```text
+https://anonymous.4open.science/r/DAPG
+```
