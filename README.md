@@ -94,8 +94,6 @@ $$
 C_Q^{\mathrm{DAPG}}=O\!\left(\bar d_{\mathrm{DAPG}}\beta(\ell)\right),
 $$
 
-where $\beta(\ell)$ is the expected number of expansion steps required to reach the relevant $k$-NN region under probe budget $\ell$.
-
 ---
 
 ## Dynamic Maintenance
