@@ -41,7 +41,7 @@ $$
 DAPG computes
 
 $$
-\tau_i = \mathrm{Percentile}_p(\mathcal{D}(v_i)),
+\tau_i = \mathrm{Percentile}_p(\mathcal{D}(v_i)).
 $$
 
 and retains
@@ -120,12 +120,11 @@ DAPG supports localized insertion and deletion.
 The amortized update cost used in the paper is
 
 $$
-\mathbb{E}[T_{\mathrm{upd}}]
-=
-O\!\left(dC_Q+\bar d_{\mathrm{DAPG}}\log n\right).
+\mathbb{E}[T_{\mathrm{upd}}]=O\!\left(dC_Q+\bar d_{\mathrm{DAPG}}\log n\right).
 $$
 
 ---
+
 
 ## Theoretical Properties
 
@@ -135,7 +134,9 @@ The paper analyzes three properties:
 - **Traversal-work decomposition**
 - **Conditional recall preservation**
 
-The recall analysis is conditional on candidate access, local edge preservation, and post-pruning reachability. DAPG does not claim an unconditional recall or connectivity guarantee.
+The recall analysis is conditional on candidate access, local edge preservation, and post-pruning reachability.
+
+DAPG does not claim an unconditional recall or graph-connectivity guarantee.
 
 ---
 
@@ -144,16 +145,30 @@ The recall analysis is conditional on candidate access, local edge preservation,
 DAPG construction has complexity
 
 $$
-O(ndC_Q + nk\log k + n\bar d_{\mathrm{DAPG}}).
+O\left(
+ndC_Q
++
+nk\log k
++
+n\bar{d}_{\mathrm{DAPG}}
+\right)
 $$
 
 The graph component requires
 
 $$
-O(n\bar d_{\mathrm{DAPG}})
+O\left(n\bar{d}_{\mathrm{DAPG}}\right)
 $$
 
-space. When $T'$ is fixed, $\bar d_{\mathrm{DAPG}}\le T'$, so the graph component is $O(n)$, excluding vector storage and the underlying LSH structures.
+space.
+
+When $T'$ is fixed,
+
+$$
+\bar{d}_{\mathrm{DAPG}}\le T'
+$$
+
+so the graph component requires $O(n)$ space, excluding vector storage and the underlying LSH structures.
 
 ---
 
@@ -181,19 +196,19 @@ The paper evaluates DAPG on seven datasets:
 
 | Dataset | Scale / Role | Similarity |
 |---|---|---|
-| Audio | small-scale audio features | L2 |
-| MNIST | small-scale image vectors | L2 |
-| Deep1M | 1M embeddings | cosine |
+| Audio | Small-scale audio features | L2 |
+| MNIST | Small-scale image vectors | L2 |
+| Deep1M | 1M embeddings | Cosine |
 | SIFT1M | 1M descriptors | L2 |
-| Text2Image1M | 1M multimodal embeddings | cosine |
-| MS-MARCO1M | 1M passage embeddings, dynamic evaluation | cosine |
+| Text2Image1M | 1M multimodal embeddings | Cosine |
+| MS-MARCO1M | 1M passage embeddings, dynamic evaluation | Cosine |
 | SIFT100M | 100M descriptors | L2 |
 
 ---
 
 ## Static Comparison with LSH-APG
 
-### Evaluated sweep summary
+### Evaluated Sweep Summary
 
 | Dataset | Method | Recall | Query Time (ms) | Index Size (MB) | Build Time (s) | Pruning Rate |
 |---|---|---:|---:|---:|---:|---:|
@@ -204,18 +219,20 @@ The paper evaluates DAPG on seven datasets:
 | SIFT1M | LSH-APG | 0.9580 | 2.42 | 468 | 105 | 0.210 |
 | SIFT1M | DAPG | 0.9870 ± 0.0025 | 0.83 ± 0.00 | 455 | 70–103 | 0.54–0.55 |
 
-The DAPG sweep covers $k=10$ to $100$, while the reproduced LSH-APG values are reported at $k=50$. The matched-$k$ comparison below is therefore the direct apples-to-apples comparison.
+The DAPG sweep covers $k=10$ to $100$, while the reproduced LSH-APG values are reported at $k=50$.
 
-### Matched comparison at $k=50$
+The matched-$k$ comparison below therefore provides the direct same-setting comparison.
+
+### Matched Comparison at $k=50$
 
 | Dataset | Method | Recall | Query Time (ms) |
 |---|---|---:|---:|
 | Deep1M | LSH-APG | 0.9590 | 3.43 |
-| Deep1M | DAPG | **0.9615** | **2.30** |
+| Deep1M | **DAPG** | **0.9615** | **2.30** |
 | MNIST | LSH-APG | 0.9972 | 0.682 |
-| MNIST | DAPG | **0.9984** | **0.560** |
+| MNIST | **DAPG** | **0.9984** | **0.560** |
 | SIFT1M | LSH-APG | 0.9580 | 2.42 |
-| SIFT1M | DAPG | **0.9738** | **0.921** |
+| SIFT1M | **DAPG** | **0.9738** | **0.921** |
 
 At $k=50$, the SIFT1M comparison corresponds to a **1.65% relative recall improvement** and a **62.0% query-time reduction**.
 
@@ -232,17 +249,62 @@ Dynamic experiments include:
 - 50-round long-horizon evaluation
 - comparison with Wolverine++
 - comparison with FreshDiskANN
-- DAPG-LAZY, DAPG-BATCH, and DAPG+HYBRID variants
+- DAPG-LAZY
+- DAPG-BATCH
+- DAPG+HYBRID
 
 For rebuild-based NSG and GATE comparisons, the baselines are rebuilt after each update window, while DAPG performs localized maintenance.
 
 ---
 
+## MS-MARCO1M Dynamic Evaluation
+
+Per-round results for the DAPG and Wolverine++ comparison are included in
+
+```text
+docs/result/msmarco1m_dynamic_dapg_wolverine_rounds.csv
+```
+
+The reported averages include:
+
+- DAPG Recall@100: **0.9680**
+- Wolverine++ Recall@100: **0.9485**
+- DAPG deletion throughput: approximately **11.0× higher**
+
+---
+
+## Wolverine++ Dynamic Evaluation
+
+Supporting code used for the Wolverine++ streaming evaluation is included under
+
+```text
+third_party/Wolverine/
+```
+
+including
+
+```text
+third_party/Wolverine/stream_test.cpp
+```
+
+Third-party components remain subject to their original licenses and attribution requirements.
+
+---
+
 ## Long-Horizon Graph Robustness
 
-The 50-round SIFT1M evaluation reports average live degree, zero-degree active nodes, stale edges, live edges, Recall@100, search throughput, insertion throughput, and deletion throughput.
+The 50-round SIFT1M evaluation reports:
 
-The paper reports these structural changes directly rather than claiming a formal connectivity guarantee.
+- average live degree
+- zero-degree active nodes
+- stale edges
+- live edges
+- Recall@100
+- search throughput
+- insertion throughput
+- deletion throughput
+
+These measurements characterize graph behavior under repeated dynamic updates rather than establish a formal connectivity guarantee.
 
 ---
 
@@ -251,8 +313,8 @@ The paper reports these structural changes directly rather than claiming a forma
 The anonymous repository contains:
 
 - DAPG index construction
-- query/search implementation
-- localized insert/delete maintenance
+- query and search implementation
+- localized insertion and deletion maintenance
 - dynamic workload drivers
 - experiment scripts
 - raw CSV outputs
@@ -260,16 +322,21 @@ The anonymous repository contains:
 - plotting code
 - per-round dynamic metrics
 - graph statistics
+- selected baseline evaluation code
 
 Anonymous repository:
 
-`https://anonymous.4open.science/r/DAPG`
+```text
+https://anonymous.4open.science/r/DAPG
+```
 
 ---
 
 ## Compilation
 
-The implementation is written in C++ and uses OpenMP for parallel index construction. Queries are executed serially in the reported experiments.
+The implementation is written in C++ and uses OpenMP for parallel index construction.
+
+Queries are executed serially in the reported experiments.
 
 ### Linux
 
@@ -311,7 +378,9 @@ Place converted datasets under the repository dataset directory using the naming
 
 ## Experiment Metrics
 
-Static-search experiments report metrics including:
+### Static Search
+
+Static-search experiments report:
 
 - Recall@$k$
 - query latency
@@ -322,6 +391,8 @@ Static-search experiments report metrics including:
 - search throughput
 - traversal path length
 
+### Dynamic Search
+
 Dynamic experiments additionally report:
 
 - Recall@100 on the active set
@@ -330,6 +401,7 @@ Dynamic experiments additionally report:
 - Delete OPS
 - maintenance time
 - recall-aware cost efficiency
+- graph statistics
 
 ---
 
@@ -345,11 +417,22 @@ Dynamic experiments additionally report:
 │           ├── dapgalg.h
 │           ├── Preprocess.h
 │           ├── Query.cpp
-│           └── main.cpp
+│           ├── main.cpp
+│           └── indexes/
+│               └── ...
+│
 ├── dataset/
+│
 ├── docs/
 │   └── result/
+│       ├── msmarco1m_dynamic_dapg_wolverine_rounds.csv
+│       └── ...
+│
 ├── third_party/
+│   └── Wolverine/
+│       └── stream_test.cpp
+│
 ├── tools/
 ├── LICENSE
 └── README.md
+```
