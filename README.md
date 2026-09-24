@@ -403,6 +403,15 @@ Dynamic experiments additionally report:
 
 ---
 
+## Result
+
+<p align="center">
+  <img src="docs/figures/dapg_efficiency_figure.png" width="550">
+</p>
+<p align="center">
+  <em>DAPG search and index-construction efficiency across the evaluated datasets.</em>
+</p>
+
 ## Repository Layout
 
 ```text
