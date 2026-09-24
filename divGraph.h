@@ -1,4 +1,4 @@
-// Solmaz/DAPG changes:
+// DAPG changes:
 // - Switchable DAP local percentile pruning during construction (use_dap_pruning),
 //   enabling comparison between full DAPG and an LSH-APG-style baseline.
 // - Dynamic insert/delete maintenance using flagStates, deleteNode(), and insertNode(),
