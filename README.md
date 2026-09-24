@@ -91,7 +91,7 @@ DAPG performs LSH-seeded best-first traversal over the pruned graph. Given a que
 The expected traversal cost is characterized as
 
 $$
-C_Q^{\mathrm{DAPG}}=O\!\left(\bar d_{\mathrm{DAPG}}\beta(\ell)\right),
+C_Q^{\mathrm{DAPG}}=O\!\left(\bar d_{\mathrm{DAPG}}\beta(\ell)\right)
 $$
 
 ---
