@@ -42,7 +42,7 @@ $$
 DAPG computes
 
 $$
-\tau_i=\operatorname{Percentile}_p(\mathcal{D}(v_i)),
+\tau_i = \mathrm{Percentile}_p(\mathcal{D}(v_i)),
 $$
 
 and retains
@@ -61,10 +61,9 @@ $$
 N''(v_i)=
 \begin{cases}
 N'(v_i), & |N'(v_i)|\le T',\\
-\operatorname{Top}_{T'}(N'(v_i)), & |N'(v_i)|>T'.
+\mathrm{Top}_{T'}(N'(v_i)), & |N'(v_i)|>T'.
 \end{cases}
 $$
-
 The general adaptive formulation uses
 
 $$
