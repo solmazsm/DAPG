@@ -1,4 +1,3 @@
-
 # DAPG: Distance-Aware Pruning for Dynamic Graph-Based Approximate Nearest Neighbor Search
 
 > **Anonymous ICLR 2027 submission**
@@ -64,6 +63,7 @@ N'(v_i), & |N'(v_i)|\le T',\\
 \mathrm{Top}_{T'}(N'(v_i)), & |N'(v_i)|>T'.
 \end{cases}
 $$
+
 The general adaptive formulation uses
 
 $$
@@ -120,7 +120,9 @@ DAPG supports localized insertion and deletion.
 The amortized update cost used in the paper is
 
 $$
-\mathbb{E}[T_{\mathrm{upd}}]=O\!\left(dC_Q+\bar d_{\mathrm{DAPG}}\log n\right).
+\mathbb{E}[T_{\mathrm{upd}}]
+=
+O\!\left(dC_Q+\bar d_{\mathrm{DAPG}}\log n\right).
 $$
 
 ---
@@ -351,5 +353,3 @@ Dynamic experiments additionally report:
 ├── tools/
 ├── LICENSE
 └── README.md
-```
-
