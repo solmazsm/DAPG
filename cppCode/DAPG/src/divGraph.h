@@ -1980,7 +1980,7 @@ void divGraph::bestFirstSearchInGraph(queryN * q, std::vector<uint32_t>& visited
 	q->res.assign(uniq.begin(), uniq.begin() + out_k);
 }
 
-// DAPG: Pseudo-graph best-first search (Algorithm-1 style).
+// DAPG: Pseudo-graph best-first search (Algorithm).
 // Differences vs bestFirstSearchInGraph:
 // - Does NOT apply the (hashval * coeffq < minKdist) pruning step.
 // - Keeps the same ef-based result heap handling, so it can be compared fairly.
@@ -2028,7 +2028,7 @@ void divGraph::bestFirstSearchPseudo(queryN* q, std::vector<uint32_t>& visited, 
 	}
 }
 
-// DAPG: LIGS Algorithm-1 style collision-set expansion.
+// DAPG:  collision-set expansion.
 // Differences vs bestFirstSearchPseudo:
 // - Expands LSH collision sets C_i(u) via hashTables[i].equal_range(key_i(u)) rather than graph neighbors.
 // - Keeps the same ef-based result heap handling for comparability.
