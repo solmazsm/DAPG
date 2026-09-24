@@ -1520,7 +1520,7 @@ void divGraph::knn(queryN* q)
 		}
 	}
 
-	// DAPG (Idea2): collision-aware start based on exact bucket collisions.
+	// DAPG: collision-aware start based on exact bucket collisions.
 	// We collect IDs colliding with the query across tables and use the counts to choose better entry points
 	// FROM the normal LSH candidates (hybrid), rather than replacing the candidate generator.
 	std::unordered_map<int, int> aware_cnt;
@@ -1808,7 +1808,7 @@ void divGraph::knn(queryN* q)
 		}
 	}
 
-	// DAPG (Idea1B-B1): learned anchor start takes priority over anchor_start if enabled.
+	// DAPG: learned anchor start takes priority over anchor_start if enabled.
 	// (We put it last to keep seed/resHeap initialization identical.)
 	if (use_learned_anchor_start) {
 		// Preconditions: anchors loaded AND model loaded.
@@ -1880,7 +1880,7 @@ void divGraph::knnHNSW(queryN* q)
 	_mm_prefetch((char*)(q->queryPoint), _MM_HINT_T0);
 #endif
 	timer.restart();
-	// DAPG (Idea3): fast visited marking (no O(N) string reset).
+	// DAPG: fast visited marking (no O(N) string reset).
 	ensure_query_marks();
 	const uint32_t visit_tag = next_tag(q_visit_tag_, q_visit_marks_);
 	std::priority_queue<std::pair<Res, int>, std::vector<std::pair<Res, int>>, std::greater<std::pair<Res, int>>> pqEntries;
@@ -1980,10 +1980,9 @@ void divGraph::bestFirstSearchInGraph(queryN * q, std::vector<uint32_t>& visited
 	q->res.assign(uniq.begin(), uniq.begin() + out_k);
 }
 
-// DAPG: Pseudo-graph best-first search (Algorithm).
+// DAPG: Pseudo-graph best-first search (Algorithm-DAPG).
 // Differences vs bestFirstSearchInGraph:
-// - Does NOT apply the (hashval * coeffq < minKdist) pruning step.
-// - Keeps the same ef-based result heap handling, so it can be compared fairly.
+
 void divGraph::bestFirstSearchPseudo(queryN* q, std::vector<uint32_t>& visited, uint32_t vtag, entryHeap& pqEntries)
 {
 	while (!pqEntries.empty()) {
@@ -2339,8 +2338,7 @@ void divGraph::save(const std::string & file)
 	for (int i = 0; i < len; ++i) {
 		linkLists[i]->writeToFile(out);
 	}
-	// DAPG: Persist indexingTime so that isbuilt=1 runs can report IndexingTime_s.
-	// Backward compatible: older index files simply won't have these trailing bytes.
+	
 	out.write((char*)&indexingTime, sizeof(float));
 	out.close();
 }
