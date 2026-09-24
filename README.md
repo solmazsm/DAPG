@@ -399,7 +399,7 @@ Dynamic experiments additionally report:
 
 ---
 
-## Search throughput and cost efficiency 
+## Search Throughput and Cost Efficiency
 
 <p align="center">
   <img src="docs/figures/dapg_efficiency_figure.png" width="550">
