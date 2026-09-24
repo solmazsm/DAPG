@@ -131,7 +131,7 @@ private:
 	std::string file;
 	size_t edgeTotal = 0;
 
-	// Solmaz: optional "partial build" controls for LIGS-style sliding window experiments.
+	// optional "partial build" controls for sliding window experiments.
 	// If initial_active_N_build_ > 0, we only insert that many points initially, leaving the rest deleted ('D')
 	// and available for later insertNode() calls. If shuffle_insert_build_ is false, insertion order is 0..N-1.
 	int initial_active_N_build_ = -1;
@@ -148,7 +148,7 @@ private:
 	void buildExactLikeHNSW(Preprocess* prep);
 	void buildChunks();
 	void insertPart(int pId, int ep, int mT, int mC, std::vector<std::vector<Res>>& partEdges);
-	// Solmaz: helpers for dynamic delete/insert updates (Algorithm 6 style)
+	// dynamic delete/insert updates (Algorithm 6 style)
 	inline bool isDeleted(int id) const {
 		return (id >= 0 && id < (int)flagStates.size() && flagStates[id] == 'D');
 	}
@@ -201,19 +201,19 @@ public:
 	float** myData = nullptr;
 	std::string flagStates;
 	std::vector<Node2*> linkLists;
-	// Solmaz: Runtime switch for comparing original graph search vs pseudo-graph search.
+	// Runtime switch for comparing original graph search vs pseudo-graph search.
 	// Default is the original behavior.
 	bool use_pseudo_search = false;
-	// Solmaz: Multi-start for pseudo traversal (beam start).
+	// Multi-start for pseudo traversal (beam start).
 	// If >1 and use_pseudo_search==true, we keep the top-m closest seed entries as start points
 	// instead of collapsing to a single entry. This can reduce local-optimum failures on hard datasets (e.g., SIFT k=100).
 	int pseudo_entry_count = 1;
-	// Solmaz: Enable LIGS Algorithm-1 style collision-set expansion (pseudo-graph search).
+	// Algorithm-1 style collision-set expansion (pseudo-graph search).
 	// This expands LSH collision sets (hashTables equal_range) instead of graph neighbors.
 	// If true, it takes priority over use_pseudo_search.
 	bool use_ligs_collision_search = false;
 
-	// Solmaz (Idea2): Collision-weighted multi-entry start.
+	//  Collision-weighted multi-entry start.
 	// If true, seed the initial candidate heap using IDs that collide with the query across LSH tables
 	// (i.e., appear in hashTables[j].equal_range(key_j(query))) and rank them by collision frequency.
 	// This only changes the *start policy*; the rest of the traversal is unchanged.
@@ -236,7 +236,7 @@ public:
 	// How many starting nodes to push into pqEntries (multi-entry start). 1 means classic single-entry.
 	int aware_entry_count = 8;
 
-	// Solmaz (Idea1A): Anchor-based entry points (no learning).
+	// Anchor-based entry points (no learning).
 	// If enabled and anchors are loaded, we choose the closest anchors to the query as entry points.
 	// Anchors are point IDs in [0, N) (base IDs, not including the 200 query prefix in .data_new).
 	bool use_anchor_start = false;
@@ -271,7 +271,7 @@ public:
 		return !anchor_ids.empty();
 	}
 
-	// Solmaz (Idea1B-B1): Learned anchor start (predict best anchors by L2).
+	// Learned anchor start (predict best anchors by L2).
 	// We train a lightweight softmax regression model offline to predict the nearest anchor label.
 	// At query time, we pick top-m anchors by model score (logits) and use their point IDs as entry points.
 	bool use_learned_anchor_start = false;
@@ -301,7 +301,7 @@ public:
 	}
 
 	threadPoollib::VisitedListPool* visited_list_pool_ = nullptr;
-	// Solmaz (Idea3): fast visited marking for query-time search.
+	// fast visited marking for query-time search.
 	// Avoids O(N) per-query flag initialization by using an epoch/tag array.
 	std::vector<uint32_t> q_visit_marks_;
 	std::vector<uint32_t> q_cand_marks_;
@@ -329,7 +329,7 @@ public:
 	inline constexpr uint64_t getKey(tPoints& tp) const noexcept { return *(uint64_t*)&tp; }
 public:
 	float last_threshold = -1.0f; // Store the last used threshold for DAP
-	// Solmaz: Toggle DAP local percentile pruning during construction.
+	// Toggle DAP local percentile pruning during construction.
 	// If false, insertLSHRefine will behave closer to the original LSH-APG edge insertion (no local percentile filter).
 	bool use_dap_pruning = true;
 	std::string getFilename() const { return file; }
@@ -342,7 +342,7 @@ public:
 	//int searchLSH(std::vector<zint>& keys, std::priority_queue<Res>& candTable, threadPoollib::vl_type* checkedArrs_local, threadPoollib::vl_type tag);
 	//int searchLSH(std::vector<zint>& keys, std::priority_queue<Res>& candTable);
 	void insertLSHRefine(int pId);
-	// Solmaz: Dynamic update APIs (Algorithm 6 style). These assume the point's vector already exists in myData/hashval.
+	// Dynamic update APIs Algorithm 6. These assume the point's vector already exists in myData/hashval.
 	// deleteNode(): removes the node from hash tables and graph, and prunes affected neighbors.
 	void deleteNode(int pId, float pruning_percentile = 0.8f);
 #if 0
@@ -363,9 +363,9 @@ public:
 	void chooseNN_div(Res* arr, int& size_res, Res new_res);
 	void chooseNN(Res* arr, int& size_res, Res new_res);
 	void bestFirstSearchInGraph(queryN* q, std::vector<uint32_t>& visited, uint32_t vtag, entryHeap& pqEntries);
-	// Solmaz: Pseudo-graph best-first search (Algorithm-1 style)
+	// Pseudo-graph best-first search (Algorithm-1 style)
 	void bestFirstSearchPseudo(queryN* q, std::vector<uint32_t>& visited, uint32_t vtag, entryHeap& pqEntries);
-	// Solmaz: LIGS Algorithm-1 exact collision-set expansion (no graph neighbor expansion).
+	//  collision-set expansion (no graph neighbor expansion).
 	void bestFirstSearchLIGSCollision(queryN* q, std::vector<uint32_t>& visited, uint32_t vtag, entryHeap& pqEntries);
 	
 	void showInfo(Preprocess* prep);
@@ -373,9 +373,9 @@ public:
 	void save(const std::string& file) override;
 public:
 	divGraph(Preprocess& prep, Parameter& param_, const std::string& file_, int T_,int efC_, double probC = 0.95, double probQ = 0.99);
-	// Solmaz: Build constructor with explicit DAP pruning toggle.
+	// Build constructor with explicit DAP pruning toggle.
 	divGraph(Preprocess& prep, Parameter& param_, const std::string& file_, int T_,int efC_, bool use_dap_pruning_, double probC = 0.95, double probQ = 0.99);
-	// Solmaz: Build constructor with DAP pruning toggle + partial initial build controls (for FIFO sliding-window workloads).
+	// Build constructor with DAP pruning toggle + partial initial build controls (for FIFO sliding-window workloads).
 	divGraph(Preprocess& prep, Parameter& param_, const std::string& file_, int T_, int efC_, bool use_dap_pruning_,
 		int initial_active_N_, bool shuffle_insert_, double probC = 0.95, double probQ = 0.99);
 	divGraph(Preprocess* prep, const std::string& path, double probQ = 0.99);
@@ -441,7 +441,7 @@ divGraph::divGraph(Preprocess& prep_, Parameter& param_, const std::string& file
 divGraph::divGraph(Preprocess& prep_, Parameter& param_, const std::string& file_, int T_, int efC_, bool use_dap_pruning_, double probC,double probQ)
 	: zlsh(prep_, param_, ""), link_list_locks_(prep_.data.N)
 {
-	// Solmaz: Configure DAP pruning BEFORE building.
+	// Configure DAP pruning BEFORE building.
 	use_dap_pruning = use_dap_pruning_;
 	// Default: build all points (backward compatible).
 	initial_active_N_build_ = -1;
@@ -495,7 +495,7 @@ divGraph::divGraph(Preprocess& prep_, Parameter& param_, const std::string& file
 	int initial_active_N_, bool shuffle_insert_, double probC, double probQ)
 	: zlsh(prep_, param_, ""), link_list_locks_(prep_.data.N)
 {
-	// Solmaz: Configure DAP pruning BEFORE building.
+	// Configure DAP pruning BEFORE building.
 	use_dap_pruning = use_dap_pruning_;
 	initial_active_N_build_ = initial_active_N_;
 	shuffle_insert_build_ = shuffle_insert_;
@@ -549,7 +549,7 @@ divGraph::divGraph(Preprocess* prep, const std::string& path, double probQ):link
 {
 	myData = prep->data.val;
 	file = path;
-	// Solmaz: If this index file predates persistence of indexingTime, we will keep -1.
+	// If this index file predates persistence of indexingTime, we will keep -1.
 	indexingTime = -1.0f;
 
 	std::ifstream in(file, std::ios::binary);
@@ -594,14 +594,14 @@ divGraph::divGraph(Preprocess* prep, const std::string& path, double probQ):link
 
 	//Index
 	hashTables.resize(L);
-	// Solmaz: When loading an existing index (isbuilt=1 path), we still need runtime locks.
+	
 	// These are initialized during oneByOneInsert() for freshly-built indexes, but not here.
 	std::vector<mp_mutex>(L).swap(hash_locks_);
 	zint key;
 	int pointId;
 	std::cout << "Loading hash..." << std::endl;
 	lsh::progress_display pd(0);
-	// Solmaz: Backward-compatible hash table serialization:
+	// Backward-compatible hash table serialization:
 	// - Old format: exactly N entries per table (no counts)
 	// - New format: magic + per-table counts (supports partial builds)
 	{
@@ -650,7 +650,7 @@ divGraph::divGraph(Preprocess* prep, const std::string& path, double probQ):link
 	in.read((char*)&edgeTotal, sizeof(size_t));
 	in.read((char*)&lowDim, sizeof(int));
 	maxT = 2 * T;
-	// Solmaz: Required for insertLSHRefine()/dynamic insert/delete operations.
+	// Required for insertLSHRefine()/dynamic insert/delete operations.
 	// (During fresh builds this is created in the other constructor.)
 	if (!visited_list_pool_) visited_list_pool_ = new threadPoollib::VisitedListPool(1, N);
 
@@ -688,7 +688,7 @@ divGraph::divGraph(Preprocess* prep, const std::string& path, double probQ):link
 		linkLists[i]->readFromFile(in);
 	}
 
-	// Solmaz: Load persisted indexingTime if present (newer index files).
+	// Load persisted indexingTime if present (newer index files).
 	// If not present, keep indexingTime = -1.0f.
 	{
 		float idx_time_tmp = -1.0f;
@@ -833,7 +833,7 @@ void divGraph::insertLSHRefine(int pId)
 	for (int j = 0; j < L; j++) {
 		keys[j] = getZ(hashval[pId] + j * K);
 	}
-	// Solmaz: If this point was previously inserted (dynamic update), remove it first to avoid duplicates.
+	//  If this point was previously inserted (dynamic update), remove it first to avoid duplicates.
 	removeFromHashTables(pId, keys);
 	
 	searchLSH(pId, keys, candTable, checkedArrs_local, tag);
@@ -917,7 +917,7 @@ int divGraph::searchInBuilding(int p, std::priority_queue<Res, std::vector<Res>,
 		eps.pop();
 		for (int pos = 0; pos < linkLists[u.id]->size(); ++pos) {
 			res_pair.id = (*(linkLists[u.id]))[pos];
-			// Solmaz: avoid revisiting the point being inserted (can appear via stale incoming edges),
+			// avoid revisiting the point being inserted (can appear via stale incoming edges),
 			// and skip deleted nodes during dynamic update experiments.
 			if (res_pair.id == p) continue;
 			if (isDeleted(res_pair.id)) continue;
@@ -1144,7 +1144,7 @@ void divGraph::chooseNN(Res* arr, int& size_res, Res new_res)
 
 }
 
-// Solmaz: Dynamic delete (Algorithm 6 style).
+// Dynamic delete Algorithm 1-Dapg.
 // Removes node pId from the hash tables and removes incident edges from the graph.
 // Then applies a light local pruning (percentile) + existing chooseNN() to affected neighbors.
 void divGraph::deleteNode(int pId, float pruning_percentile)
@@ -1284,7 +1284,7 @@ void divGraph::cleanupLazyDeletedBatch(const std::vector<int>& deleted_ids, cons
 }
 #endif
 
-// Solmaz: Dynamic insert/re-activate (Algorithm 6 style).
+// DAPG: Dynamic insert/re-activate (Algorithm 1).
 // This assumes the data vector for pId already exists; we re-run insertLSHRefine to rebuild its edges.
 void divGraph::insertNode(int pId)
 {
@@ -1314,7 +1314,7 @@ void divGraph::oneByOneInsert()
 		linkLists[i] = new Node2(i, (Res*)(&(linkListBase[i * unitL])));
 	}
 
-	// Solmaz: if partial-build is enabled, mark all as deleted first, and only activate/insert the initial prefix.
+	// DAPG: if partial-build is enabled, mark all as deleted first, and only activate/insert the initial prefix.
 	flagStates.assign(N, 'D');
 
 	hashTables.resize(L);
@@ -1520,7 +1520,7 @@ void divGraph::knn(queryN* q)
 		}
 	}
 
-	// Solmaz (Idea2): collision-aware start based on exact bucket collisions.
+	// DAPG (Idea2): collision-aware start based on exact bucket collisions.
 	// We collect IDs colliding with the query across tables and use the counts to choose better entry points
 	// FROM the normal LSH candidates (hybrid), rather than replacing the candidate generator.
 	std::unordered_map<int, int> aware_cnt;
@@ -1808,7 +1808,7 @@ void divGraph::knn(queryN* q)
 		}
 	}
 
-	// Solmaz (Idea1B-B1): learned anchor start takes priority over anchor_start if enabled.
+	// DAPG (Idea1B-B1): learned anchor start takes priority over anchor_start if enabled.
 	// (We put it last to keep seed/resHeap initialization identical.)
 	if (use_learned_anchor_start) {
 		// Preconditions: anchors loaded AND model loaded.
@@ -1880,7 +1880,7 @@ void divGraph::knnHNSW(queryN* q)
 	_mm_prefetch((char*)(q->queryPoint), _MM_HINT_T0);
 #endif
 	timer.restart();
-	// Solmaz (Idea3): fast visited marking (no O(N) string reset).
+	// DAPG (Idea3): fast visited marking (no O(N) string reset).
 	ensure_query_marks();
 	const uint32_t visit_tag = next_tag(q_visit_tag_, q_visit_marks_);
 	std::priority_queue<std::pair<Res, int>, std::vector<std::pair<Res, int>>, std::greater<std::pair<Res, int>>> pqEntries;
@@ -1956,7 +1956,7 @@ void divGraph::bestFirstSearchInGraph(queryN * q, std::vector<uint32_t>& visited
 	}
 
 	while (q->resHeap.size() > q->k) q->resHeap.pop();
-	// Solmaz: Ensure uniqueness of returned IDs and be robust if collision sets provide few candidates.
+	// DAPG: Ensure uniqueness of returned IDs and be robust if collision sets provide few candidates.
 	std::unordered_map<int, float> bestDist;
 	bestDist.reserve((size_t)ef * 2);
 	while (!q->resHeap.empty()) {
@@ -1980,7 +1980,7 @@ void divGraph::bestFirstSearchInGraph(queryN * q, std::vector<uint32_t>& visited
 	q->res.assign(uniq.begin(), uniq.begin() + out_k);
 }
 
-// Solmaz: Pseudo-graph best-first search (Algorithm-1 style).
+// DAPG: Pseudo-graph best-first search (Algorithm-1 style).
 // Differences vs bestFirstSearchInGraph:
 // - Does NOT apply the (hashval * coeffq < minKdist) pruning step.
 // - Keeps the same ef-based result heap handling, so it can be compared fairly.
@@ -2028,7 +2028,7 @@ void divGraph::bestFirstSearchPseudo(queryN* q, std::vector<uint32_t>& visited, 
 	}
 }
 
-// Solmaz: LIGS Algorithm-1 style collision-set expansion.
+// DAPG: LIGS Algorithm-1 style collision-set expansion.
 // Differences vs bestFirstSearchPseudo:
 // - Expands LSH collision sets C_i(u) via hashTables[i].equal_range(key_i(u)) rather than graph neighbors.
 // - Keeps the same ef-based result heap handling for comparability.
@@ -2304,7 +2304,7 @@ void divGraph::save(const std::string & file)
 		out.write((char*)hashPar.rndAs[i], sizeof(float) * dim);
 	}
 
-	// Solmaz: Hash table serialization (backward-compatible with older indexes).
+	// DAPG: Hash table serialization (backward-compatible with older indexes).
 	// New format writes a magic + per-table entry counts so partial builds are supported.
 	{
 		const uint32_t MAGIC_HTBL = 0x4C425448; // "HTBL" in little-endian
@@ -2339,7 +2339,7 @@ void divGraph::save(const std::string & file)
 	for (int i = 0; i < len; ++i) {
 		linkLists[i]->writeToFile(out);
 	}
-	// Solmaz: Persist indexingTime so that isbuilt=1 runs can report IndexingTime_s.
+	// DAPG: Persist indexingTime so that isbuilt=1 runs can report IndexingTime_s.
 	// Backward compatible: older index files simply won't have these trailing bytes.
 	out.write((char*)&indexingTime, sizeof(float));
 	out.close();
