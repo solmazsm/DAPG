@@ -399,13 +399,23 @@ Dynamic experiments additionally report:
 
 ---
 
-## Result
+## Search throughput and cost efficiency 
 
 <p align="center">
   <img src="docs/figures/dapg_efficiency_figure.png" width="550">
 </p>
 <p align="center">
   <em>DAPG search and index-construction efficiency across the evaluated datasets.</em>
+</p>
+
+### MS-MARCO1M Dynamic Evaluation
+
+<p align="center">
+  <img src="docs/figures/msmarco_dynamic.png" width="600">
+</p>
+
+<p align="center">
+  <em>Dynamic maintenance results on MS-MARCO1M.</em>
 </p>
 
 ## Repository Layout
