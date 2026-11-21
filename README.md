@@ -23,6 +23,17 @@ The current evaluation covers **seven datasets** and **twelve representative ANN
 
 These results demonstrate a clear trade-off between search throughput and dynamic maintenance performance.
 
+
+## DAPG Construction Overview
+
+<p align="center">
+  <img src="docs/figures/dapg_construction.jpg" width="450">
+</p>
+
+<p align="center">
+  <em>DAPG construction. LSH provides candidate neighborhoods, local distance-aware pruning filters candidates using node-specific thresholds, and global degree control produces the final sparse proximity graph.</em>
+</p>
+
 ---
 
 ## Method Overview
