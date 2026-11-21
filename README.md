@@ -518,7 +518,7 @@ Dynamic experiments additionally report:
 ## MS-MARCO-1M Dynamic Evaluation
 
 <p align="center">
-  <img src="docs/figures/msmarco_dynamic.png" width="600">
+  <img src="docs/figures/thread_DAPG.png" width="800">
 </p>
 
 <p align="center">
