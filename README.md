@@ -506,7 +506,7 @@ Dynamic experiments additionally report:
 ## Search Throughput and Cost Efficiency
 
 <p align="center">
-  <img src="docs/figures/dapg_efficiency_figure.png" width="550">
+  <img src="docs/figures/dapg_efficiency_figure.png" width="800">
 </p>
 
 <p align="center">
